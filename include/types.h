@@ -18,9 +18,12 @@ typedef uint32_t           size_t;
 typedef int32_t            ssize_t;
 typedef uint32_t           uintptr_t;
 
+/* C2x/C23 make bool/true/false keywords; older freestanding builds need these. */
+#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 202000L
 typedef uint8_t bool;
 #define true  1
 #define false 0
+#endif
 #ifndef NULL
 #define NULL ((void*)0)
 #endif

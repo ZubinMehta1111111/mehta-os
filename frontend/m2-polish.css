@@ -1,0 +1,735 @@
+/* Mehta OS — Obsidian Pro Visual System & M2 Polish Pass
+ * Cohesive flagship OS aesthetic:
+ *   - Bespoke architectural canvas wallpaper (#m2-wallpaper), zero SaaS gradient blobs
+ *   - Smoked-obsidian glass surfaces, hairline specular rims, disciplined ice-cobalt accent
+ *   - Bespoke unified SVG squircle iconography across desktop & dock
+ *   - 3-column centered titlebar, .tl hover glyphs, window motion, frosted dock tooltips, Tile
+ *   - Accent focus rings, ABI NDJSON syntax highlighting, Monitor heap thresholds & event flash
+ */
+
+:root {
+  --bg: #07090d;
+  --panel: rgba(15, 17, 22, 0.84);
+  --panel-solid: #111319;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --accent: #38bdf8;
+  --accent2: #7dd3fc;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --radius: 13px;
+  --top: 32px;
+}
+
+/* ── Desktop & Bespoke Architectural Wallpaper ───────────────────────── */
+#desktop {
+  background: #07090d !important;
+}
+
+#desktop::after {
+  display: none !important;
+}
+
+#m2-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wallpaper-title {
+  display: none !important;
+}
+
+/* ── Authentic OS Top Menu Bar ───────────────────────────────────────── */
+#topbar {
+  height: var(--top);
+  background: rgba(10, 12, 16, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075) !important;
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+
+.logo-mark {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #090b10;
+  background: linear-gradient(145deg, #f8fafc, #cbd5e1) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.brand {
+  font-weight: 650;
+  color: #f8fafc;
+  letter-spacing: -0.015em;
+}
+
+.brand-ver {
+  display: none;
+}
+
+.tb-menu button {
+  color: #cbd5e1;
+  font-weight: 450;
+  padding: 3px 7px;
+  border-radius: 5px;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.tb-menu button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.tb-center {
+  color: #e5e7eb;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.chip {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge {
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.badge.ok {
+  color: #d1fae5;
+  border-color: rgba(52, 211, 153, 0.28);
+  background: rgba(16, 185, 129, 0.10);
+}
+
+#m2-active-app {
+  display: none !important;
+}
+
+/* ── Smoked-Obsidian OS Windows & Titlebars ──────────────────────────── */
+.window {
+  border-radius: var(--radius);
+  background: var(--panel) !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.56),
+    0 4px 14px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(26px) saturate(1.25);
+  -webkit-backdrop-filter: blur(26px) saturate(1.25);
+  will-change: transform, opacity;
+  transition: box-shadow 140ms ease, border-color 140ms ease, opacity 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.window.focused {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.72),
+    0 8px 24px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13) !important;
+  opacity: 1 !important;
+}
+
+.window:not(.focused) {
+  opacity: 0.93;
+}
+
+.titlebar {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075) !important;
+}
+
+.titlebar .wtitle,
+.titlebar .title {
+  text-align: center;
+  justify-self: center;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: #e5e7eb;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.window:not(.focused) .titlebar .wtitle,
+.window:not(.focused) .titlebar .title {
+  color: #8b93a7;
+}
+
+.titlebar:not(:has(> :nth-child(3)))::after {
+  content: "";
+  width: 64px;
+}
+
+/* Traffic light precision & hover glyphs */
+.traffic {
+  gap: 7px;
+}
+
+.traffic .tl {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 110ms ease, filter 110ms ease, background 140ms ease;
+}
+
+.window:not(.focused) .traffic .tl {
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.traffic .tl::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(12, 14, 18, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 110ms ease;
+}
+
+.traffic .tl.close::after { content: "×"; font-size: 10.5px; }
+.traffic .tl.min::after   { content: "−"; font-size: 10px; }
+.traffic .tl.max::after   { content: "+"; font-size: 10px; }
+
+.traffic:hover .tl::after,
+.traffic:focus-within .tl::after {
+  opacity: 1;
+}
+
+.traffic .tl:active {
+  transform: scale(0.9);
+  filter: brightness(0.9);
+}
+
+/* Window open / restore & minimize motion */
+@keyframes m2WinOpen {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.window.m2-opening {
+  animation: m2WinOpen 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.window.minimized {
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  pointer-events: none;
+}
+
+/* Snap ghost preview — ice-cobalt, not purple */
+#m2-snap-ghost {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  background: rgba(56, 189, 248, 0.10) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.18) !important;
+}
+
+/* ── Refined Terminal & System Monitor Craft ─────────────────────────── */
+.pills {
+  padding: 8px 12px !important;
+  gap: 6px !important;
+  background: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pills button {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: #cbd5e1 !important;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+.pills button:hover {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  color: #f8fafc !important;
+}
+
+.term-out {
+  background: rgba(7, 9, 13, 0.68) !important;
+  padding: 12px 14px !important;
+  font-size: 12.5px;
+  line-height: 1.52;
+}
+
+.term-in {
+  background: rgba(9, 11, 16, 0.85) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.075) !important;
+  padding: 8px 12px !important;
+}
+
+.term-in .prompt {
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+.mon-body {
+  padding: 14px !important;
+  gap: 12px !important;
+}
+
+.card, .panel {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: 10px !important;
+}
+
+.card-k {
+  font-size: 10.5px !important;
+  letter-spacing: 0.06em !important;
+  color: #94a3b8 !important;
+}
+
+.card-v {
+  color: #f8fafc !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 6px;
+  color: #e5e7eb;
+  font-size: 12px;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #38bdf8, #0284c7) !important;
+  border-color: rgba(125, 211, 252, 0.45) !important;
+  color: #06131c !important;
+  font-weight: 600;
+}
+
+/* ── Bespoke Unified Squircle Iconography (Desktop + Dock) ───────────── */
+.di-glyph {
+  background: linear-gradient(160deg, #1d222d 0%, #10131a 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.di-glyph svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.dicon .di-glyph svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Subtle disciplined per-app accent tint inside dark metallic squircles */
+.di-glyph[data-icon="terminal"] { color: #38bdf8 !important; background: linear-gradient(160deg, #162231 0%, #0d131c 100%) !important; border-color: rgba(56, 189, 248, 0.28) !important; }
+.di-glyph[data-icon="files"]    { color: #60a5fa !important; background: linear-gradient(160deg, #162036 0%, #0e1422 100%) !important; border-color: rgba(96, 165, 250, 0.28) !important; }
+.di-glyph[data-icon="monitor"]  { color: #34d399 !important; background: linear-gradient(160deg, #112622 0%, #0b1615 100%) !important; border-color: rgba(52, 211, 153, 0.28) !important; }
+.di-glyph[data-icon="abi"]      { color: #c4b5fd !important; background: linear-gradient(160deg, #1f1b33 0%, #12101e 100%) !important; border-color: rgba(196, 181, 253, 0.26) !important; }
+.di-glyph[data-icon="editor"]   { color: #fbbf24 !important; background: linear-gradient(160deg, #2a2113 0%, #17130c 100%) !important; border-color: rgba(251, 191, 36, 0.26) !important; }
+.di-glyph[data-icon="procman"]  { color: #fb7185 !important; background: linear-gradient(160deg, #2b1720 0%, #170e13 100%) !important; border-color: rgba(251, 113, 133, 0.26) !important; }
+.di-glyph[data-icon="settings"] { color: #cbd5e1 !important; background: linear-gradient(160deg, #222630 0%, #13161d 100%) !important; border-color: rgba(203, 213, 225, 0.24) !important; }
+.di-glyph[data-icon="notes"]    { color: #fde047 !important; background: linear-gradient(160deg, #292512 0%, #16140b 100%) !important; border-color: rgba(253, 224, 71, 0.26) !important; }
+.di-glyph[data-icon="calc"]     { color: #2dd4bf !important; background: linear-gradient(160deg, #122627 0%, #0b1617 100%) !important; border-color: rgba(45, 212, 191, 0.26) !important; }
+.di-glyph[data-icon="tile"]     { color: #e2e8f0 !important; background: linear-gradient(160deg, #1e2430 0%, #11151d 100%) !important; border-color: rgba(226, 232, 240, 0.20) !important; }
+
+.dicon {
+  color: #e2e8f0;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.dicon:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Floating Smoked-Obsidian Dock & Frosted Tooltips ────────────────── */
+#dock {
+  background: rgba(14, 16, 22, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  border-radius: 18px !important;
+  padding: 7px 11px !important;
+  gap: 8px !important;
+}
+
+.dock-item {
+  border-radius: 13px !important;
+  border: 1px solid transparent;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease, border-color 140ms ease;
+}
+
+.dock-item:hover {
+  transform: translateY(-5px) scale(1.07);
+}
+
+.dock-item.focused-app {
+  background: rgba(56, 189, 248, 0.12) !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+
+.dock-item.focused-app .dot {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75) !important;
+}
+
+.dock-item[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(14, 16, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  color: #f3f4f6;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9500;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.dock-item[data-tooltip]:hover::before,
+.dock-item[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dock-sep {
+  width: 1px;
+  height: 28px;
+  align-self: center;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+
+/* ── Accent Focus Rings & ABI Inspector NDJSON Syntax Coloring ───────── */
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.20);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+button:focus-visible,
+.dock-item:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.75);
+  outline-offset: 2px;
+}
+
+.abi-row .j-key   { color: #7dd3fc; }
+.abi-row .j-str   { color: #86efac; }
+.abi-row .j-num   { color: #fcd34d; }
+.abi-row .j-true  { color: #34d399; font-weight: 600; }
+.abi-row .j-false { color: #f87171; font-weight: 600; }
+.abi-row .j-null  { color: #94a3b8; font-style: italic; }
+
+/* ── Monitor #heap-bar Thresholds & New-Event Flash ──────────────────── */
+#heap-bar {
+  transition: width 240ms ease, background 240ms ease, box-shadow 240ms ease;
+}
+
+#heap-bar.heap-ok {
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.30);
+}
+
+#heap-bar.heap-warn {
+  background: linear-gradient(90deg, #f59e0b, #fb923c);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+}
+
+#heap-bar.heap-crit {
+  background: linear-gradient(90deg, #f87171, #ef4444);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
+}
+
+@keyframes m2EvFlash {
+  0% { background: rgba(56, 189, 248, 0.22); }
+  100% { background: transparent; }
+}
+
+#mon-events .ev-new {
+  border-radius: 6px;
+  animation: m2EvFlash 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window.m2-opening,
+  #mon-events .ev-new { animation: none !important; }
+  .window,
+  .dock-item[data-tooltip]::before,
+  #heap-bar { transition: none !important; }
+}
+
+
+/* ── #3: Real OS Topbar Menus (replaces web-nav app list) ────────────── */
+.tb-menu {
+  overflow: visible !important;
+}
+
+.tb-menu > button[data-open] {
+  display: none !important;
+}
+
+.os-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.os-menu-btn {
+  background: none;
+  border: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 450;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.os-menu-btn:hover,
+.os-menu-wrap.open .os-menu-btn {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+.os-menu-btn.spotlight-pill {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.os-menu-btn.spotlight-pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+}
+
+.os-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 196px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(16, 19, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 9800;
+}
+
+.os-menu-wrap.open .os-dropdown {
+  display: flex;
+}
+
+.os-dropdown button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: #e2e8f0;
+  font-size: 12px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.os-dropdown button:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
+}
+
+.os-dropdown .os-kbd {
+  color: #64748b;
+  font-size: 11px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.os-dropdown .os-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.hide-desktop-icons .desktop-icons {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+/* ── #4: Micro-typography Polish (1-line boot log & KPI cards) ───────── */
+.term-out {
+  font-size: 11.2px !important;
+  line-height: 1.48 !important;
+  padding: 10px 12px !important;
+  letter-spacing: -0.01em;
+}
+
+.cards {
+  gap: 10px !important;
+}
+
+.card {
+  padding: 11px 12px !important;
+  min-width: 0;
+}
+
+.card-v {
+  font-size: 17px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-s {
+  font-size: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── ABI v1.2 Persistence Chip & Editor Pill ─────────────────────────── */
+#m2-storage-chip.storage-chip {
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 100ms ease;
+}
+
+#m2-storage-chip.storage-chip:hover {
+  filter: brightness(1.14);
+}
+
+#m2-storage-chip.storage-chip:active {
+  transform: scale(0.97);
+}
+
+#m2-storage-chip.storage-ok,
+.m2-ed-persist.storage-ok {
+  color: #a7f3d0;
+  border-color: rgba(52, 211, 153, 0.34);
+  background: rgba(16, 185, 129, 0.13);
+}
+
+#m2-storage-chip.storage-dirty,
+.m2-ed-persist.storage-dirty {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.38);
+  background: rgba(245, 158, 11, 0.14);
+}
+
+#m2-storage-chip.storage-err,
+.m2-ed-persist.storage-err {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+#m2-storage-chip.storage-volatile,
+.m2-ed-persist.storage-volatile {
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.m2-ed-persist {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+}

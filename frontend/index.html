@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehta OS 0.2.0 — Desktop</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/m2-wm.css">
+<link rel="stylesheet" href="/m2-apps.css">
+<link rel="stylesheet" href="/m2-polish.css">
+<link rel="stylesheet" href="/css/macos-ai.css">
+<link rel="stylesheet" href="/css/m2-utilities.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%236d5dfc'/><text x='32' y='43' font-size='34' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>M</text></svg>">
+</head>
+<body>
+  <header id="topbar">
+    <div class="tb-left">
+      <div class="logo-mark">M</div>
+      <span class="brand">Mehta OS</span>
+      <span class="brand-ver">0.2.0</span>
+      <nav class="tb-menu">
+        <button data-open="files">Files</button>
+        <button data-open="terminal">Terminal</button>
+        <button data-open="monitor">Monitor</button>
+        <button data-open="abi">ABI</button>
+      </nav>
+    </div>
+    <div class="tb-center" id="clock">--:--</div>
+    <div class="tb-right">
+      <span class="chip" id="heap-chip" title="Kernel heap usage">Heap —</span>
+      <span class="chip" id="uptime-chip" title="Kernel uptime">Up —</span>
+      <span class="badge" id="conn-badge"><i></i><span>Connecting…</span></span>
+    </div>
+  </header>
+
+  <main id="desktop">
+    <div class="wallpaper-title">
+      <div class="wt-mark">M</div>
+      <h1>Mehta OS</h1>
+      <p>Version 0.2.0 · x86-32 kernel · NDJSON ABI v1.3</p>
+    </div>
+
+    <div class="desktop-icons">
+      <button class="dicon" data-open="terminal"><span class="di-glyph g-term">&gt;_</span><span>Terminal</span></button>
+      <button class="dicon" data-open="files"><span class="di-glyph g-files">▤</span><span>Files</span></button>
+      <button class="dicon" data-open="monitor"><span class="di-glyph g-mon">◔</span><span>System Monitor</span></button>
+      <button class="dicon" data-open="abi"><span class="di-glyph g-abi">{}</span><span>ABI Inspector</span></button>
+    </div>
+
+    <!-- Terminal -->
+    <section class="window" id="win-terminal" data-app="terminal" style="left:16px;top:14px;width:564px;height:320px">
+      <div class="titlebar">
+        <div class="traffic"><button class="tl close" data-act="close" title="Close"></button><button class="tl min" data-act="min" title="Minimize"></button><button class="tl max" data-act="max" title="Maximize"></button></div>
+        <div class="wtitle">Terminal — mehta&gt;</div>
+      </div>
+      <div class="pills" id="term-pills">
+        <button data-cmd="selftest">selftest</button>
+        <button data-cmd="help">help</button>
+        <button data-cmd="mem">mem</button>
+        <button data-cmd="ps">ps</button>
+        <button data-cmd="ls /">ls /</button>
+        <button data-cmd="uname">uname</button>
+        <button data-cmd="abi status">abi status</button>
+      </div>
+      <div class="term-out" id="term-out"></div>
+      <form class="term-in" id="term-form" autocomplete="off">
+        <span class="prompt">mehta&gt;</span>
+        <input id="term-input" spellcheck="false" placeholder="Type a kernel shell command…">
+      </form>
+      <div class="resize"></div>
+    </section>
+
+    <!-- Files -->
+    <section class="window" id="win-files" data-app="files" style="left:16px;top:346px;width:564px;height:318px">
+      <div class="titlebar">
+        <div class="traffic"><button class="tl close" data-act="close" title="Close"></button><button class="tl min" data-act="min" title="Minimize"></button><button class="tl max" data-act="max" title="Maximize"></button></div>
+        <div class="wtitle">Files — Mehta OS VFS</div>
+      </div>
+      <div class="files-body">
+        <aside class="files-side">
+          <div class="side-label">Kernel VFS</div>
+          <button class="side-item" data-dir="/"><span>◉</span> /</button>
+          <button class="side-item" data-dir="/etc"><span>▣</span> /etc</button>
+          <button class="side-item" data-dir="/home"><span>▣</span> /home</button>
+          <button class="side-item" data-dir="/tmp"><span>▣</span> /tmp</button>
+          <div class="side-note">Live in-memory filesystem of the running x86 kernel. Changes are lost on kernel reboot.</div>
+        </aside>
+        <div class="files-main">
+          <div class="files-toolbar">
+            <button class="btn" id="files-up" title="Up one level">↑</button>
+            <button class="btn" id="files-refresh" title="Refresh">⟳</button>
+            <div class="breadcrumb" id="files-path">/</div>
+            <span class="spacer"></span>
+            <button class="btn" id="files-newfile">＋ File</button>
+            <button class="btn" id="files-newdir">＋ Folder</button>
+          </div>
+          <div class="files-split">
+            <div class="file-list" id="file-list"></div>
+            <div class="editor" id="editor">
+              <div class="editor-empty" id="editor-empty">Select a file to view or edit it.</div>
+              <div class="editor-pane hidden" id="editor-pane">
+                <div class="editor-head">
+                  <span id="editor-name">—</span>
+                  <span class="muted" id="editor-meta"></span>
+                  <span class="spacer"></span>
+                  <button class="btn primary" id="editor-save">Save</button>
+                  <button class="btn danger" id="editor-delete">Delete</button>
+                </div>
+                <textarea id="editor-text" spellcheck="false"></textarea>
+                <div class="editor-foot muted">Kernel files hold up to 1023 bytes. The serial ABI is line-based, so saved content is a single line.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resize"></div>
+    </section>
+
+    <!-- Monitor -->
+    <section class="window" id="win-monitor" data-app="monitor" style="left:592px;top:14px;width:556px;height:650px">
+      <div class="titlebar">
+        <div class="traffic"><button class="tl close" data-act="close" title="Close"></button><button class="tl min" data-act="min" title="Minimize"></button><button class="tl max" data-act="max" title="Maximize"></button></div>
+        <div class="wtitle">System Monitor</div>
+        <div class="tb-actions">
+          <label class="toggle"><input type="checkbox" id="mon-auto" checked> Auto-refresh</label>
+          <button class="btn" id="mon-refresh">Refresh</button>
+        </div>
+      </div>
+      <div class="mon-body">
+        <div class="cards">
+          <div class="card"><div class="card-k">Operating system</div><div class="card-v" id="mon-os">—</div><div class="card-s" id="mon-arch">—</div></div>
+          <div class="card"><div class="card-k">Uptime</div><div class="card-v" id="mon-uptime">—</div><div class="card-s" id="mon-ticks">—</div></div>
+          <div class="card"><div class="card-k">Processes</div><div class="card-v" id="mon-procs">—</div><div class="card-s" id="mon-nodes">—</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>Kernel heap</span><span class="muted" id="heap-label">—</span></div>
+          <div class="bar"><div class="bar-fill" id="heap-bar"></div></div>
+          <div class="kv-grid" id="mem-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>Processes</span><span class="muted">abi ps</span></div>
+          <table class="table" id="ps-table">
+            <thead><tr><th>PID</th><th>Name</th><th>State</th><th>Ticks</th><th>Priority</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>Kernel events</span><span class="muted">abi events</span></div>
+          <div class="events" id="mon-events"></div>
+        </div>
+      </div>
+      <div class="resize"></div>
+    </section>
+
+    <!-- ABI Inspector -->
+    <section class="window" id="win-abi" data-app="abi" style="left:330px;top:150px;width:760px;height:470px">
+      <div class="titlebar">
+        <div class="traffic"><button class="tl close" data-act="close" title="Close"></button><button class="tl min" data-act="min" title="Minimize"></button><button class="tl max" data-act="max" title="Maximize"></button></div>
+        <div class="wtitle">ABI Inspector — NDJSON v1.3</div>
+        <div class="tb-actions">
+          <label class="toggle"><input type="checkbox" id="abi-follow" checked> Follow</label>
+          <button class="btn" id="abi-clear">Clear view</button>
+        </div>
+      </div>
+      <form class="abi-send" id="abi-form" autocomplete="off">
+        <span class="prompt">abi</span>
+        <input id="abi-input" spellcheck="false" placeholder="status | mem | ps | ls /etc | cat /etc/motd | events">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+      <div class="abi-log" id="abi-log"></div>
+      <div class="abi-foot muted"><span class="lg tx">→ TX</span> front end to kernel &nbsp; <span class="lg rx">← RX</span> kernel to front end &nbsp; <span id="abi-count"></span></div>
+      <div class="resize"></div>
+    </section>
+  </main>
+
+  <footer id="dock">
+    <button class="dock-item" data-open="terminal" title="Terminal"><span class="di-glyph g-term">&gt;_</span><i class="dot"></i></button>
+    <button class="dock-item" data-open="files" title="Files"><span class="di-glyph g-files">▤</span><i class="dot"></i></button>
+    <button class="dock-item" data-open="monitor" title="System Monitor"><span class="di-glyph g-mon">◔</span><i class="dot"></i></button>
+    <button class="dock-item" data-open="abi" title="ABI Inspector"><span class="di-glyph g-abi">{}</span><i class="dot"></i></button>
+  </footer>
+
+  <div id="toasts"></div>
+  <div id="modal" class="modal hidden">
+    <form class="modal-box" id="modal-form">
+      <h3 id="modal-title">New</h3>
+      <input id="modal-input" spellcheck="false">
+      <div class="modal-actions"><button type="button" class="btn" id="modal-cancel">Cancel</button><button class="btn primary" type="submit">Create</button></div>
+    </form>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/m2-wm.js"></script>
+  <script src="/m2-apps.js"></script>
+  <script src="/m2-polish.js"></script>
+  <script src="/js/m2-utilities.js"></script>
+  <script src="/js/m3-ai-studio.js"></script>
+</body>
+</html>

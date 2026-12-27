@@ -1,0 +1,287 @@
+/* Mehta OS M2 Window Manager, Snap Zones, Chrome Polish & Responsive Shell */
+
+/* 3-column titlebar grid so titles stay dead-center regardless of actions */
+.window .titlebar {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.window .titlebar .traffic {
+  justify-self: start;
+}
+.window .titlebar .wtitle {
+  justify-self: center;
+  margin: 0 !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.window .titlebar .tb-actions {
+  justify-self: end;
+}
+
+/* Traffic light hover glyphs (× / − / +) */
+.traffic .tl {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  transition: color 100ms ease, transform 100ms ease;
+}
+.traffic:hover .tl {
+  color: rgba(7, 9, 18, 0.85);
+}
+.traffic .tl.close::after { content: "×"; }
+.traffic .tl.min::after { content: "−"; }
+.traffic .tl.max::after { content: "+"; }
+
+/* Accessible accent focus rings on shell/app inputs */
+.term-in input:focus,
+.abi-send input:focus,
+.modal-box input:focus,
+.window input:focus-visible,
+.window textarea:focus-visible {
+  outline: 2px solid var(--accent, #7c6cff) !important;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.22);
+  border-radius: 6px;
+}
+
+/* Heap bar pressure colors (<70% ok, 70-85% warn, >85% bad) */
+#heap-bar.pressure-ok {
+  background: linear-gradient(90deg, var(--accent, #7c6cff), var(--ok, #34d399)) !important;
+}
+#heap-bar.pressure-warn {
+  background: linear-gradient(90deg, #f59e0b, var(--warn, #fbbf24)) !important;
+}
+#heap-bar.pressure-bad {
+  background: linear-gradient(90deg, #ef4444, var(--bad, #f87171)) !important;
+}
+
+/* Snap ghost preview overlay */
+#m2-snap-ghost {
+  position: fixed;
+  z-index: 8500;
+  pointer-events: none;
+  border-radius: var(--radius, 14px);
+  border: 2px solid rgba(124, 108, 255, 0.75);
+  background: rgba(124, 108, 255, 0.14);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 32px rgba(124, 108, 255, 0.25);
+  opacity: 0;
+  transition: opacity 120ms ease, left 120ms ease, top 120ms ease, width 120ms ease, height 120ms ease;
+}
+#m2-snap-ghost.visible { opacity: 1; }
+
+/* Snapped window states */
+.window.snap-left {
+  left: 8px !important;
+  top: 8px !important;
+  width: calc(50% - 12px) !important;
+  height: calc(100% - 88px - 16px) !important;
+}
+.window.snap-right {
+  left: calc(50% + 4px) !important;
+  top: 8px !important;
+  width: calc(50% - 12px) !important;
+  height: calc(100% - 88px - 16px) !important;
+}
+
+/* Focus elevation polish */
+.window {
+  transition: box-shadow 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+.window.focused {
+  border-color: rgba(124, 108, 255, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(124, 108, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.window:not(.focused) {
+  opacity: 0.94;
+}
+
+/* Topbar active app & storage badge */
+#m2-active-app {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #e8eaf3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(124, 108, 255, 0.14);
+  border: 1px solid rgba(124, 108, 255, 0.28);
+}
+#m2-storage-chip {
+  font-size: 11.5px;
+  letter-spacing: 0.2px;
+}
+#m2-storage-chip.persistent {
+  color: #b9f6dc;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+/* Dock active & minimized polish */
+.dock-item {
+  position: relative;
+  transition: transform 140ms ease, background 140ms ease;
+}
+.dock-item:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+.dock-item.minimized .dot {
+  background: var(--warn, #fbbf24);
+  box-shadow: 0 0 6px var(--warn, #fbbf24);
+  opacity: 1;
+}
+.dock-item.focused-app {
+  background: rgba(124, 108, 255, 0.18);
+  border-color: rgba(124, 108, 255, 0.45);
+}
+
+/* Reduced motion preference */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Responsive single-window collapse below 960px */
+@media (max-width: 960px) {
+  .tb-menu, #heap-chip, #uptime-chip, #m2-active-app {
+    display: none !important;
+  }
+  .window:not(.closed):not(.minimized) {
+    left: 6px !important;
+    top: 6px !important;
+    width: calc(100% - 12px) !important;
+    height: calc(100% - 88px - 12px) !important;
+    border-radius: 10px;
+  }
+  .window .resize {
+    display: none !important;
+  }
+  #dock {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+}
+
+/* === Design polish pass === */
+:root {
+  --muted: #9ca2bc;
+}
+
+/* 4-tier glass elevation & focus hierarchy */
+.window:not(.focused) {
+  background: rgba(18, 21, 34, 0.72);
+  opacity: 0.88;
+}
+.window:not(.focused) .traffic .tl {
+  filter: saturate(0.25) brightness(0.78);
+}
+.window.focused {
+  background: rgba(24, 28, 46, 0.84);
+  border-color: rgba(124, 108, 255, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(124, 108, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+#m2-snap-ghost {
+  border: 1.5px solid var(--accent2, #22d3ee);
+  background: rgba(124, 108, 255, 0.14);
+  transition: opacity 120ms ease-out, left 120ms ease-out, top 120ms ease-out, width 120ms ease-out, height 120ms ease-out;
+}
+
+/* Command Palette elevation */
+#m2-palette-backdrop, .m2-palette-backdrop {
+  background: rgba(4, 6, 14, 0.45);
+}
+#m2-palette, .m2-palette {
+  background: rgba(16, 19, 32, 0.94);
+  max-width: 540px;
+  margin-top: 18vh;
+}
+
+/* Distinct dock states: focused pill / open dot / minimized hollow ring */
+.dock-item.active .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e8eaf3;
+  opacity: 0.85;
+}
+.dock-item.focused-app .dot {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent, #7c6cff), var(--accent2, #22d3ee));
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+  opacity: 1;
+}
+.dock-item.minimized .di-glyph {
+  opacity: 0.72;
+}
+.dock-item.minimized .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--warn, #fbbf24);
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.55);
+  opacity: 1;
+}
+.dock-item:focus-visible {
+  outline: 2px solid var(--accent, #7c6cff);
+  outline-offset: 2px;
+}
+
+/* === 1280x800 Topbar Collision Fix === */
+#topbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+#topbar .tb-left {
+  min-width: 0;
+  overflow: hidden;
+  gap: 6px;
+}
+#topbar .tb-menu {
+  gap: 1px;
+  margin-left: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+  min-width: 0;
+}
+#topbar .tb-menu::-webkit-scrollbar { display: none; }
+#topbar .tb-menu button {
+  padding: 2px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#topbar .tb-center {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  justify-self: center;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+#topbar .tb-right {
+  justify-self: end;
+  white-space: nowrap;
+  gap: 6px;
+}
+@media (max-width: 1400px) {
+  #m2-active-app, .brand-ver {
+    display: none !important;
+  }
+}
